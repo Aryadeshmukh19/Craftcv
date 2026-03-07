@@ -1,4 +1,4 @@
-# resumeAI
+# Craftcv
 
 AI-powered ATS resume builder with GitHub profile import, LinkedIn JSON import, and optional GitHub Gist sync for cross-device persistence.
 
