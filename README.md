@@ -1,105 +1,81 @@
 # Craftcv
-
-AI-powered ATS resume builder with GitHub profile import, LinkedIn JSON import, and optional GitHub Gist sync for cross-device persistence.
-
----
-
-## Quick Start (Local)
-
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. Run locally (opens at http://localhost:5173)
-npm run dev
-```
-
-That's it. No backend, no API keys to configure in the project — the app calls the Anthropic API directly from your browser (the Claude.ai artifact environment handles auth).
+An 
+AI-powered resume builder that pulls your GitHub projects and LinkedIn profile to generate ATS-optimized resumes tailored to any job description.
 
 ---
 
-## Deploy to GitHub Pages (Free URL)
+## Overview
 
-### Step 1 — Push to GitHub
-Create a new repo on GitHub, then:
-```bash
-git init
-git add .
-git commit -m "init"
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
-git push -u origin main
-```
-
-### Step 2 — Update vite.config.js
-Open `vite.config.js` and set your repo name:
-```js
-const BASE = process.env.GITHUB_PAGES ? '/YOUR_REPO_NAME/' : '/'
-```
-
-### Step 3 — Deploy
-```bash
-GITHUB_PAGES=true npm run deploy
-```
-
-This builds the app and pushes to the `gh-pages` branch automatically.
-
-### Step 4 — Enable Pages in GitHub
-- Go to your repo → Settings → Pages
-- Source: **Deploy from a branch**
-- Branch: **gh-pages** / root
-- Save
-
-Your app will be live at: `https://YOUR_USERNAME.github.io/YOUR_REPO_NAME/`
-
----
-
-## GitHub Gist Sync Setup
-
-To sync resumes across devices (works with GitHub Pages):
-
-1. Go to https://github.com/settings/tokens/new
-2. Set a note (e.g. "resumeAI gist sync")
-3. Check only the **gist** scope
-4. Click "Generate token" and copy it
-5. In the app: Settings → Enable Gist sync → paste token → Test & Pull
-
-Your resumes are saved to a **private** Gist in your account. No one else can see them.
+Most resume builders make you start from scratch. Craftcv pulls what you've already built — your GitHub repos, your LinkedIn profile — and turns it into a polished, keyword-optimized resume in seconds. Paste a job description, and it tailors everything to that specific role, scores it against ATS criteria, and gives you two variants to choose from.
 
 ---
 
 ## Features
 
-- **GitHub import** — fetches repos via public API (no auth needed), you pick which projects to include
-- **LinkedIn import** — paste your LinkedIn JSON export
-- **Manual entry** — fill in details directly
-- **Job targeting** — paste a job description for precise keyword matching
-- **AI generation** — Claude creates 2 resume variants (Impact-Led & Skills-Led)
-- **ATS scoring** — breakdown across keyword match, formatting, readability, relevance
-- **Visual preview** — styled resume sheet
-- **Plain text export** — copy-paste ready
-- **Dual storage** — localStorage (always) + optional GitHub Gist sync
+- **GitHub import** — enter your username or paste your profile URL, select which projects to include
+- **LinkedIn import** — paste your LinkedIn JSON export, everything gets extracted automatically
+- **Job description targeting** — paste any JD and the AI extracts keywords and rewrites your resume around them
+- **Two resume variants** — one focused on impact and metrics, one on technical skills and depth
+- **ATS score** — see exactly how your resume performs across keyword match, formatting, readability, and relevance
+- **Visual preview** — formatted resume you can read before exporting
+- **Plain text export** — copy-paste ready for any job application portal
+- **Save resumes** — stored locally in your browser, with optional GitHub Gist sync across devices
 
 ---
 
-## Project Structure
-
-```
-resumeai/
-├── index.html
-├── package.json
-├── vite.config.js
-└── src/
-    ├── main.jsx
-    └── App.jsx        ← entire app in one file
-```
-
----
-
-## Tech Stack
+## Stack
 
 - React 18 + Vite
-- No CSS framework (custom design system in-file)
-- GitHub REST API (public, unauthenticated for profile fetch)
-- GitHub Gist API (authenticated with PAT for sync)
-- Anthropic Claude API (via claude.ai artifact proxy)
-- localStorage for offline-first persistence
+- Anthropic Claude API (AI generation)
+- GitHub REST API (repo import)
+- GitHub Gist API (optional cloud sync)
+- localStorage (offline persistence)
+
+---
+
+## Running Locally
+
+```bash
+git clone https://github.com/YOUR_USERNAME/commitcv.git
+cd commitcv
+npm install
+npm run dev
+```
+
+Opens at `http://localhost:5173`
+
+---
+
+## How to Use
+
+**1. Import your data**
+
+Go to the Import tab. Enter your GitHub username (or paste your full GitHub URL) and hit Fetch — it pulls all your public repos. Select the ones most relevant to the job you're applying for.
+
+For LinkedIn, export your data first:
+`LinkedIn → Settings & Privacy → Data Privacy → Get a copy of your data → Download`
+Then paste the JSON into the LinkedIn tab.
+
+**2. Set your target role**
+
+Go to Job Target. Enter the title you're applying for. If you have the actual job description, paste it in — this is what makes the ATS score jump significantly.
+
+**3. Generate**
+
+Hit Generate. Claude analyzes the job description, matches your experience to the role, writes strong bullet points, and produces two resume variants with an ATS breakdown.
+
+**4. Export**
+
+Switch between the visual preview and plain text view. Copy the text and paste it directly into any job application. Or save it and come back later.
+
+---
+
+## Gist Sync (Optional)
+
+If you want your saved resumes accessible from any device:
+
+1. Create a GitHub token at `github.com/settings/tokens/new` — only needs the `gist` scope
+2. In the app go to Settings → enable Gist sync → paste your token
+3. All saves automatically sync to a private Gist in your account
+
+---
